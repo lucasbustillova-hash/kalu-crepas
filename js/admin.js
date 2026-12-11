@@ -46,7 +46,7 @@
       laloca: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Leche condensada', 15], ["Hershey's syrup", 15], ['Oreo', 10], ['Mini marshmallows', 8], ["M&M's", 10], ...empaque],
       tradicional: [...vainilla, ['Nutella', 30], ...frutaMixta, ["Hershey's syrup", 15], ['Mini marshmallows', 10], ...empaque],
     };
-    return {
+    const nuevo = {
       version: 2,
       negocio: { margenObjetivo: 65, ...menu.negocio },
       ingredientes,
@@ -54,6 +54,32 @@
       ventas: {},
       ultimoRespaldo: null,
     };
+    migrarPersonalizacion(nuevo, menu);
+    return nuevo;
+  }
+
+  // Ingrediente y cantidad (por porción) de cada relleno/topping, para calcular el costo de los extras.
+  const PORCION_EXTRA = {
+    nutella: ['Nutella', 30], condensada: ['Leche condensada', 15], dulceleche: ['Dulce de leche (caramelo)', 15],
+    oreo: ['Oreo', 15], fresa: ['Fresa', 40], banano: ['Banano', 50], hershey: ["Hershey's syrup", 15],
+    marsh: ['Mini marshmallows', 10], mm: ["M&M's", 15], almendra: ['Almendras fileteadas', 8],
+  };
+
+  /* Agrega el catálogo de rellenos/toppings y lo que trae cada crepa, sin tocar lo que ya exista. */
+  function migrarPersonalizacion(est, menu) {
+    if (Array.isArray(est.personalizacion)) return false;
+    const porNombre = Object.fromEntries(est.ingredientes.map((i) => [i.nombre, i.id]));
+    est.personalizacion = (menu.personalizacion || []).map((o) => {
+      const [nombreIng, cant] = PORCION_EXTRA[o.id] || [];
+      return { ...o, ing: porNombre[nombreIng] || '', cant: cant || 0 };
+    });
+    (menu.productos || []).forEach((mp) => {
+      const p = est.productos.find((x) => x.id === mp.id);
+      if (!p) return;
+      if (!Array.isArray(p.relleno)) p.relleno = mp.relleno || [];
+      if (!Array.isArray(p.toppings)) p.toppings = mp.toppings || [];
+    });
+    return true;
   }
 
   function ingredientesEjemplo() {
@@ -90,6 +116,9 @@
   const costoUnidad = (ing) => (ing && ing.cantidad > 0 ? ing.precio / ing.cantidad : 0);
 
   const costoProducto = (p) => (p.receta || []).reduce((a, r) => a + costoUnidad(ingPorId(r.ing)) * (Number(r.cant) || 0), 0);
+
+  const opcionPorId = (id) => (estado.personalizacion || []).find((o) => o.id === id);
+  const costoOpcion = (o) => costoUnidad(ingPorId(o.ing)) * (Number(o.cant) || 0);
 
   const margen = (precio, costo) => (precio > 0 ? ((precio - costo) / precio) * 100 : 0);
 
@@ -152,6 +181,11 @@
         </button>`).join('')
       : '<p class="vacio">Agrega productos en la pestaña “Costo por crepa”.</p>';
 
+    const extras = estado.personalizacion || [];
+    $('v-extras').innerHTML = extras.length
+      ? extras.map((o) => `<button class="btn sec mini" data-vender-extra="${esc(o.id)}">+ ${esc(o.nombre)} <b>${din(o.precio)}</b></button>`).join('')
+      : '<p class="nota">No hay extras configurados.</p>';
+
     const d = estado.ventas[fecha] || { items: [], gastos: [] };
 
     const grupos = {};
@@ -189,6 +223,18 @@
     guardar();
     pintarVentas();
     Kalu.aviso(`+1 ${p.nombre}`);
+  }
+
+  function venderExtra(idOp) {
+    const o = opcionPorId(idOp);
+    if (!o) return;
+    dia(fechaVentas()).items.push({
+      id: Kalu.id(), prod: `extra:${o.id}`, nombre: `Extra ${o.nombre}`, precio: Number(o.precio) || 0,
+      costo: costoOpcion(o), hora: new Date().toTimeString().slice(0, 5),
+    });
+    guardar();
+    pintarVentas();
+    Kalu.aviso(`+1 Extra ${o.nombre}`);
   }
 
   function quitarVenta(clave) {
@@ -261,6 +307,12 @@
           <div class="campo"><label>Descripción (se ve en el menú)</label><input class="entrada" data-campo="descripcion" value="${esc(p.descripcion || '')}"></div>
           <div class="campo"><label><input type="checkbox" data-campo="disponible" ${p.disponible === false ? '' : 'checked'}> Disponible en el menú</label></div>
           <div class="campo"><label><input type="checkbox" data-campo="eligeFruta" ${p.eligeFruta ? 'checked' : ''}> El cliente elige la fruta</label></div>
+          ${[['relleno', 'Relleno que trae', (o) => o.relleno], ['toppings', 'Toppings que trae', (o) => o.topping]].map(([sec, titulo, f]) => `
+          <div class="campo"><label>${titulo} <small class="nota">(el cliente puede cambiarlos al personalizar)</small></label>
+            <div class="chips">${(estado.personalizacion || []).filter(f).map((o) => `
+              <label class="chip"><input type="checkbox" data-incluye="${sec}" value="${esc(o.id)}" ${(p[sec] || []).includes(o.id) ? 'checked' : ''}> ${esc(o.nombre)}</label>`).join('') || '<span class="nota">Agrega opciones en “Rellenos y toppings”.</span>'}
+            </div>
+          </div>`).join('')}
 
           <h3>Receta (por 1 pieza)</h3>
           <div class="tabla-scroll">
@@ -291,8 +343,72 @@
       </details>`;
     }).join('');
 
+    pintarExtras();
+
     $('lista-cats').innerHTML = [...new Set(estado.productos.map((p) => p.categoria).filter(Boolean))]
       .map((c) => `<option value="${esc(c)}">`).join('');
+  }
+
+  function pintarExtras() {
+    const ings = estado.ingredientes.slice().sort((a, b) => a.nombre.localeCompare(b.nombre));
+    const lista = estado.personalizacion || [];
+    $('x-tabla').innerHTML = lista.length ? `
+      <tr><th>Nombre</th><th>Relleno</th><th>Topping</th><th class="num">Precio extra</th><th>Ingrediente</th><th class="num">Porción</th><th class="num">Costo</th><th class="num">Ganas</th><th></th></tr>
+      ${lista.map((o) => {
+        const ing = ingPorId(o.ing);
+        const c = costoOpcion(o);
+        return `<tr data-op="${esc(o.id)}">
+          <td><input class="entrada" style="min-width:150px" data-xcampo="nombre" value="${esc(o.nombre)}"></td>
+          <td><input type="checkbox" data-xcampo="relleno" ${o.relleno ? 'checked' : ''} aria-label="Se puede usar de relleno"></td>
+          <td><input type="checkbox" data-xcampo="topping" ${o.topping ? 'checked' : ''} aria-label="Se puede usar de topping"></td>
+          <td class="num"><input class="entrada" style="width:80px" type="number" min="0" step="0.05" data-xcampo="precio" value="${esc(o.precio)}"></td>
+          <td><select class="entrada" data-xcampo="ing"><option value="">— elegir —</option>${ings.map((i) => `<option value="${esc(i.id)}" ${i.id === o.ing ? 'selected' : ''}>${esc(i.nombre)}</option>`).join('')}</select></td>
+          <td class="num"><input class="entrada" style="width:70px" type="number" min="0" step="any" data-xcampo="cant" value="${esc(o.cant)}"> ${ing ? UNIDADES[ing.unidad] : ''}</td>
+          <td class="num">${din(c)}</td>
+          <td class="num">${din((Number(o.precio) || 0) - c)} ${etiquetaMargen(margen(Number(o.precio) || 0, c))}</td>
+          <td class="num"><button class="btn sec mini" data-borrar-op aria-label="Eliminar">✕</button></td>
+        </tr>`;
+      }).join('')}` : '<tr><td class="vacio">No hay rellenos ni toppings configurados.</td></tr>';
+  }
+
+  function cambioExtra(e) {
+    const tr = e.target.closest('tr[data-op]');
+    const campo = e.target.dataset.xcampo;
+    if (!tr || !campo) return;
+    const o = opcionPorId(tr.dataset.op);
+    if (campo === 'relleno' || campo === 'topping') o[campo] = e.target.checked;
+    else if (campo === 'precio' || campo === 'cant') o[campo] = parseFloat(e.target.value) || 0;
+    else o[campo] = campo === 'nombre' ? e.target.value.trim() : e.target.value;
+    guardar();
+    pintarCostos();
+  }
+
+  function clicExtra(e) {
+    const b = e.target.closest('[data-borrar-op]');
+    if (!b) return;
+    const id = b.closest('tr').dataset.op;
+    const o = opcionPorId(id);
+    if (!confirm(`¿Eliminar “${o.nombre}” de las opciones para personalizar?`)) return;
+    estado.personalizacion = estado.personalizacion.filter((x) => x.id !== id);
+    estado.productos.forEach((p) => {
+      p.relleno = (p.relleno || []).filter((x) => x !== id);
+      p.toppings = (p.toppings || []).filter((x) => x !== id);
+    });
+    guardar();
+    pintarCostos();
+  }
+
+  function agregarExtra() {
+    const nombre = $('nx-nombre').value.trim();
+    if (!nombre) return Kalu.aviso('Escribe el nombre del relleno o topping');
+    (estado.personalizacion = estado.personalizacion || []).push({
+      id: Kalu.id(), nombre, relleno: $('nx-relleno').checked, topping: $('nx-topping').checked,
+      precio: parseFloat($('nx-precio').value) || 0, ing: '', cant: 0,
+    });
+    ['nx-nombre', 'nx-precio'].forEach((i) => { $(i).value = ''; });
+    guardar();
+    pintarCostos();
+    Kalu.aviso(`“${nombre}” agregado. Elige su ingrediente y porción en la tabla.`);
   }
 
   function productoDe(el) {
@@ -309,6 +425,11 @@
       if (campo === 'disponible' || campo === 'eligeFruta') p[campo] = el.checked;
       else if (campo === 'precio') p.precio = parseFloat(el.value) || 0;
       else p[campo] = el.value.trim();
+    } else if (el.dataset.incluye) {
+      const sec = el.dataset.incluye;
+      const lista = new Set(p[sec] || []);
+      if (el.checked) lista.add(el.value); else lista.delete(el.value);
+      p[sec] = (estado.personalizacion || []).map((o) => o.id).filter((id) => lista.has(id));
     } else if (el.dataset.receta !== undefined) {
       const r = p.receta[Number(el.dataset.receta)];
       if (el.dataset.rcampo === 'cant') r.cant = parseFloat(el.value) || 0;
@@ -539,6 +660,7 @@
     const menu = {
       negocio,
       productos: estado.productos.map(({ receta, ...p }) => p),
+      personalizacion: (estado.personalizacion || []).map(({ ing, cant, ...o }) => o),
     };
     Kalu.descargar('menu.json', JSON.stringify(menu, null, 2));
   }
@@ -551,6 +673,11 @@
       const p = prodPorId(mp.id);
       if (p) Object.assign(p, { ...mp, receta: p.receta });
       else { estado.productos.push({ ...mp, receta: [] }); nuevos += 1; }
+    });
+    (menu.personalizacion || []).forEach((mo) => {
+      const o = opcionPorId(mo.id);
+      if (o) Object.assign(o, { ...mo, ing: o.ing, cant: o.cant });
+      else (estado.personalizacion = estado.personalizacion || []).push({ ...mo, ing: '', cant: 0 });
     });
     guardar();
     Kalu.aviso(`Menú actualizado (${nuevos} productos nuevos). Recetas conservadas.`);
@@ -605,6 +732,11 @@
         } catch { /* ignorar */ }
       }
     }
+    if (!Array.isArray(estado.personalizacion)) {
+      let menu = {};
+      try { menu = await Kalu.cargarMenu(); } catch { /* sin menú publicado */ }
+      migrarPersonalizacion(estado, menu);
+    }
     guardar();
     aplicarNegocio();
     $('v-fecha').value = Kalu.hoy();
@@ -620,6 +752,10 @@
     $('v-pos').addEventListener('click', (e) => {
       const b = e.target.closest('[data-vender]');
       if (b) vender(b.dataset.vender);
+    });
+    $('v-extras').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-vender-extra]');
+      if (b) venderExtra(b.dataset.venderExtra);
     });
     $('v-tabla').addEventListener('click', (e) => {
       const b = e.target.closest('[data-quitar-venta]');
@@ -639,6 +775,9 @@
     $('c-lista').addEventListener('change', cambioCostos);
     $('c-lista').addEventListener('click', clicCostos);
     $('np-agregar').addEventListener('click', agregarProducto);
+    $('x-tabla').addEventListener('change', cambioExtra);
+    $('x-tabla').addEventListener('click', clicExtra);
+    $('nx-agregar').addEventListener('click', agregarExtra);
 
     // Ingredientes
     $('i-tabla').addEventListener('change', cambioIngrediente);

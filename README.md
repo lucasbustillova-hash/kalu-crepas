@@ -4,7 +4,7 @@ Sistema sencillo para la crepería, sin servidores ni mensualidades:
 
 | Página | Para quién | Qué hace |
 |---|---|---|
-| `index.html` | Clientes | Menú digital, carrito y envío del pedido por **WhatsApp** o **Instagram** con nombre, teléfono, dirección, referencias, ubicación de Google Maps, forma de pago y notas. |
+| `index.html` | Clientes | Menú digital, **crepas personalizables** (cambiar relleno o toppings, quitar, pedir porción extra), carrito y envío del pedido por **WhatsApp** o **Instagram** con nombre, teléfono, dirección, referencias, ubicación de Google Maps, forma de pago y notas. |
 | `admin.html` | Ustedes | **Costo por crepa** según sus ingredientes, **registro de ventas del día**, gastos extra y **reportes de ganancia** por día, semana o mes. |
 
 ## Cómo publicarlo gratis (GitHub Pages)
@@ -22,6 +22,13 @@ Sistema sencillo para la crepería, sin servidores ni mensualidades:
 3. **🧮 Costo por crepa**: abre cada crepa y ajusta su receta (cuántos gramos lleva de cada cosa). Verás costo, ganancia, margen y un precio sugerido. Usa “Copiar receta de…” para no repetir la masa base.
    - En **Ajustes** está la lista de frutas que el cliente puede elegir (Fresa, Banano); en cada crepa se marca si “El cliente elige la fruta”.
 4. **⚙️ Ajustes → Descargar menu.json** y súbelo a la carpeta `data/` del repositorio (reemplazando el anterior) para que los clientes vean los cambios.
+
+## Personalizar crepas
+
+- En el menú cada crepa tiene **✏️ Personalizar**: el cliente cambia el relleno o los toppings, quita lo que no quiere o pide porciones extra, y deja una nota.
+- **Cambiar** un ingrediente por otro es gratis. Cada **porción extra** se cobra con el precio de la tabla **Rellenos y toppings para personalizar** (pestaña Costo por crepa), donde también se ve cuánto les cuesta cada extra.
+- En cada crepa del panel se marca qué relleno y toppings trae.
+- En **Ventas del día**, cuando vendan un extra, toquen también el botón del extra para que se cuente su costo y ganancia.
 
 ## Día a día
 
