@@ -4,8 +4,8 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v6';
-  const CLAVES_ANTERIORES = ['kalu-admin-v5', 'kalu-admin-v4', 'kalu-admin-v3', 'kalu-admin-v2', 'kalu-admin-v1'];
+  const CLAVE = 'kalu-admin-v7';
+  const CLAVES_ANTERIORES = ['kalu-admin-v6', 'kalu-admin-v5', 'kalu-admin-v4', 'kalu-admin-v3', 'kalu-admin-v2', 'kalu-admin-v1'];
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -75,7 +75,7 @@
       ['Mini marshmallows', 100, 'g', 0.70, SS + 'Marshmallow Guandy Mini 100 g (oferta, precio normal $0.85)'],
       ["M&M's", 89, 'g', 2.60, SS + "M&M's Milk Chocolate Sharing Size 89 g (oferta, precio normal $3.15)"],
       ["Hershey's syrup", 680, 'g', 6.50, SS + "Syrup Hershey's Chocolate 680 g"],
-      ['Fresa', 454, 'g', 3.50, 'ESTIMADO: la venden en Súper Selectos pero no en línea; pongan el precio por libra'],
+      ['Fresa', 454, 'g', 4.55, SS + 'Fresas lb/454 g en tienda (etiqueta del 7/12/2026: 0.64 lb por $2.91)'],
       ['Banano', 454, 'g', 0.38, SS + 'Banano lb/454 g'],
       ['Bandeja', 50, 'pz', 4.65, 'Comprada aparte: 50 bandejas por $4.65'],
       ['Tenedor', 50, 'pz', 1.50, 'Aprox. 50 por $1.50 (en Súper Selectos: Tenedor Grande Selectos 25 un a $0.60)'],
