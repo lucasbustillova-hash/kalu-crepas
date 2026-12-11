@@ -4,7 +4,7 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v3';
+  const CLAVE = 'kalu-admin-v4';
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -30,11 +30,11 @@
     const porNombre = Object.fromEntries(ingredientes.map((i) => [i.nombre, i.id]));
     const r = (pares) => pares.map(([n, cant]) => ({ ing: porNombre[n], cant })).filter((x) => x.ing);
     // Cantidades aproximadas por 1 crepa: ajústalas a como las preparan.
-    const vainilla = [['Harina de trigo', 35], ['Leche', 70], ['Huevo', 0.4], ['Mantequilla', 5], ['Azúcar', 5], ['Extracto de vainilla', 1]];
-    const chocolate = [['Harina de trigo', 32], ['Leche', 70], ['Huevo', 0.4], ['Mantequilla', 5], ['Azúcar', 7], ['Cacao en polvo', 5]];
+    const vainilla = [['Harina multiuso', 35], ['Leche', 70], ['Huevo', 0.4], ['Vainilla clara', 1]];
+    const chocolate = [['Harina multiuso', 32], ['Leche', 70], ['Huevo', 0.4], ['Vainilla clara', 1], ['Cacao en polvo', 5]];
     const empaque = [['Charola + tenedor + servilleta', 1]];
     const frutaElegida = [['Fresa', 50]];
-    const frutaMixta = [['Fresa', 30], ['Banano (guineo)', 40]];
+    const frutaMixta = [['Fresa', 30], ['Banano', 40]];
     const recetas = {
       chelita: [...vainilla, ['Leche condensada', 30], ...frutaElegida, ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
       morenita: [...chocolate, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
@@ -56,16 +56,29 @@
   }
 
   function ingredientesEjemplo() {
-    // Precios APROXIMADOS de supermercado: cámbialos por lo que realmente pagan.
+    // Precios de superselectos.com (consultados el 11 de diciembre de 2026). Los "ESTIMADO" no aparecieron en la tienda en línea.
+    const SS = 'Súper Selectos: ';
     return [
-      ['Harina de trigo', 2268, 'g', 4.50], ['Leche', 3785, 'ml', 4.00], ['Huevo', 12, 'pz', 4.00],
-      ['Mantequilla', 454, 'g', 5.00], ['Azúcar', 1814, 'g', 3.50], ['Extracto de vainilla', 59, 'ml', 5.00],
-      ['Cacao en polvo', 227, 'g', 4.00], ['Nutella', 750, 'g', 7.50], ['Leche condensada', 397, 'g', 2.50],
-      ['Mini marshmallows', 283, 'g', 2.00], ["Hershey's syrup", 680, 'g', 3.50], ['Oreo', 432, 'g', 4.50],
-      ["M&M's", 283, 'g', 4.50], ['Dulce de leche', 370, 'g', 4.00], ['Caramelo', 567, 'g', 4.00],
-      ['Almendras fileteadas', 170, 'g', 4.50], ['Fresa', 454, 'g', 3.50], ['Banano (guineo)', 1000, 'g', 1.50],
-      ['Charola + tenedor + servilleta', 100, 'pz', 15.00],
-    ].map(([nombre, cantidad, unidad, precio]) => ({ id: Kalu.id(), nombre, cantidad, unidad, precio }));
+      ['Harina multiuso', 2000, 'g', 5.95, SS + 'Harina Flora Todo Uso 2000 g'],
+      ['Leche', 1000, 'ml', 1.80, SS + 'Leche UHT Salud Entera 1000 mL'],
+      ['Huevo', 30, 'pz', 6.05, SS + 'Huevo Selectos Grande Rojo 30 un'],
+      ['Vainilla clara', 200, 'ml', 1.00, SS + 'Esencia De La Familia Vainilla Blanca 200 g'],
+      ['Cacao en polvo', 226, 'g', 7.90, SS + "Cocoa Hershey's en polvo 226 g · confirmar si la usan para la tortilla de chocolate"],
+      ['Mantequilla', 115, 'g', 1.90, SS + 'Mantequilla Sula 115 g · no está en las recetas, agréguenla si la usan'],
+      ['Azúcar', 1000, 'g', 1.05, SS + 'Azúcar Blanca Del Cañal 1000 g · no está en las recetas, agréguenla si la usan'],
+      ['Nutella', 650, 'g', 12.45, SS + 'Nutella 650 g (también 350 g a $7.15)'],
+      ['Leche condensada', 395, 'g', 2.15, SS + 'La Lechera lata 395 g (oferta, precio normal $2.55)'],
+      ['Dulce de leche', 325, 'g', 3.15, SS + 'Dulce de Leche La Lechera Squeeze 325 g'],
+      ['Oreo', 432, 'g', 3.85, SS + 'Galleta Oreo Original 432 g'],
+      ['Almendras fileteadas', 454, 'g', 10.30, SS + 'Almendra Rodaja Cashita 1 lb'],
+      ['Mini marshmallows', 100, 'g', 0.70, SS + 'Marshmallow Guandy Mini 100 g (oferta, precio normal $0.85)'],
+      ["M&M's", 89, 'g', 2.60, SS + "M&M's Milk Chocolate Sharing Size 89 g (oferta, precio normal $3.15)"],
+      ["Hershey's syrup", 680, 'g', 6.50, SS + "Syrup Hershey's Chocolate 680 g"],
+      ['Caramelo', 567, 'g', 4.00, 'ESTIMADO: no apareció en la tienda en línea; pongan el precio real'],
+      ['Fresa', 454, 'g', 3.50, 'ESTIMADO: fresa fresca no aparece en la tienda en línea; pongan el precio por libra'],
+      ['Banano', 454, 'g', 0.38, SS + 'Banano lb/454 g'],
+      ['Charola + tenedor + servilleta', 100, 'pz', 15.00, 'ESTIMADO: pongan lo que pagan por los empaques'],
+    ].map(([nombre, cantidad, unidad, precio, nota]) => ({ id: Kalu.id(), nombre, cantidad, unidad, precio, nota }));
   }
 
   /* ---------------- Cálculos ---------------- */
@@ -350,15 +363,16 @@
     const usos = (id) => estado.productos.filter((p) => (p.receta || []).some((r) => r.ing === id)).length;
     const lista = estado.ingredientes.slice().sort((a, b) => a.nombre.localeCompare(b.nombre));
     $('i-tabla').innerHTML = lista.length ? `
-      <tr><th>Ingrediente</th><th class="num">Paquete</th><th>Unidad</th><th class="num">Precio</th><th class="num">Costo por unidad</th><th class="num">Usado en</th><th></th></tr>
+      <tr><th>Ingrediente</th><th class="num">Paquete</th><th>Unidad</th><th class="num">Precio</th><th class="num">Costo por unidad</th><th class="num">Usado en</th><th>Dónde se compra / nota</th><th></th></tr>
       ${lista.map((i) => `
         <tr data-ing="${esc(i.id)}">
-          <td><input class="entrada" data-icampo="nombre" value="${esc(i.nombre)}"></td>
+          <td><input class="entrada" style="min-width:170px" data-icampo="nombre" value="${esc(i.nombre)}"></td>
           <td class="num"><input class="entrada" style="width:90px" type="number" min="0" step="any" data-icampo="cantidad" value="${esc(i.cantidad)}"></td>
           <td><select class="entrada" data-icampo="unidad">${Object.keys(UNIDADES).map((u) => `<option ${u === i.unidad ? 'selected' : ''}>${u}</option>`).join('')}</select></td>
           <td class="num"><input class="entrada" style="width:90px" type="number" min="0" step="0.01" data-icampo="precio" value="${esc(i.precio)}"></td>
-          <td class="num">${din(costoUnidad(i))} / ${UNIDADES[i.unidad]}</td>
+          <td class="num">${din(costoUnidad(i), costoUnidad(i) < 0.1 ? 4 : 2)} / ${UNIDADES[i.unidad]}</td>
           <td class="num">${usos(i.id)}</td>
+          <td><input class="entrada ${/^ESTIMADO/.test(i.nota || '') ? 'estimado' : ''}" style="min-width:220px" data-icampo="nota" value="${esc(i.nota || '')}"></td>
           <td class="num"><button class="btn sec mini" data-borrar-ing aria-label="Eliminar">✕</button></td>
         </tr>`).join('')}` : '<tr><td class="vacio">No hay ingredientes.</td></tr>';
   }

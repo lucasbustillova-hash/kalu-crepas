@@ -238,3 +238,4 @@ td a { color: var(--rosa-osc); }
 .elige-fruta { display: flex; align-items: center; gap: .4rem; font-size: .88rem; font-weight: 600; margin-bottom: .6rem; }
 .elige-fruta select { flex: 1; padding: .35rem .5rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); }
 .pos .foto { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto .3rem; }
+.entrada.estimado { border-color: #e0a800; background: #fff8e1; }

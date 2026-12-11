@@ -18,7 +18,7 @@ Sistema sencillo para la crepería, sin servidores ni mensualidades:
 ## Primeros pasos
 
 1. Abre `admin.html` → **⚙️ Ajustes**: pon el número de WhatsApp con código de país (El Salvador: `503` + 8 dígitos, ej. `50360775107`), el usuario de Instagram, horario, costo de envío y moneda.
-2. **🛒 Ingredientes**: cambia los precios de ejemplo por lo que realmente pagan (ej. *Nutella, 750 g, $7.50*). El sistema calcula el costo por gramo/ml/pieza.
+2. **🛒 Ingredientes**: ya vienen con precios de superselectos.com (diciembre 2026); los marcados en amarillo como ESTIMADO no estaban en la tienda en línea y hay que ponerlos a mano. Actualícenlos cuando cambien (ej. *Nutella, 750 g, $7.50*). El sistema calcula el costo por gramo/ml/pieza.
 3. **🧮 Costo por crepa**: abre cada crepa y ajusta su receta (cuántos gramos lleva de cada cosa). Verás costo, ganancia, margen y un precio sugerido. Usa “Copiar receta de…” para no repetir la masa base.
    - En **Ajustes** está la lista de frutas que el cliente puede elegir (Fresa, Banano); en cada crepa se marca si “El cliente elige la fruta”.
 4. **⚙️ Ajustes → Descargar menu.json** y súbelo a la carpeta `data/` del repositorio (reemplazando el anterior) para que los clientes vean los cambios.

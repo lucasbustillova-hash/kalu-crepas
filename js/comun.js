@@ -2,10 +2,10 @@
 const Kalu = (() => {
   let moneda = '$';
 
-  const dinero = (n) => {
+  const dinero = (n, dec = 2) => {
     const v = Number(n) || 0;
     const signo = v < 0 ? '-' : '';
-    return signo + moneda + Math.abs(v).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return signo + moneda + Math.abs(v).toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   };
 
   const escapar = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
