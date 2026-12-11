@@ -22,7 +22,14 @@
       "emoji": "🍬",
       "imagen": "img/chelita.jpg",
       "eligeFruta": true,
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "condensada"
+      ],
+      "toppings": [
+        "condensada",
+        "marsh"
+      ]
     },
     {
       "id": "morenita",
@@ -33,7 +40,15 @@
       "emoji": "🍫",
       "imagen": "img/morenita.jpg",
       "eligeFruta": true,
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella"
+      ],
+      "toppings": [
+        "hershey",
+        "condensada",
+        "marsh"
+      ]
     },
     {
       "id": "caramelito",
@@ -44,7 +59,14 @@
       "emoji": "🍮",
       "imagen": "img/caramelito.jpg",
       "eligeFruta": true,
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella"
+      ],
+      "toppings": [
+        "condensada",
+        "dulceleche"
+      ]
     },
     {
       "id": "ohlala",
@@ -55,7 +77,15 @@
       "emoji": "🍪",
       "imagen": "img/ohlala.jpg",
       "eligeFruta": true,
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella"
+      ],
+      "toppings": [
+        "hershey",
+        "oreo",
+        "mm"
+      ]
     },
     {
       "id": "blackwhite",
@@ -65,7 +95,15 @@
       "precio": 3.75,
       "emoji": "🖤",
       "imagen": "img/blackwhite.jpg",
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "condensada",
+        "oreo"
+      ],
+      "toppings": [
+        "condensada",
+        "oreo"
+      ]
     },
     {
       "id": "almendrita",
@@ -75,7 +113,17 @@
       "precio": 4.5,
       "emoji": "🌰",
       "imagen": "img/almendrita.jpg",
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella",
+        "fresa",
+        "banano"
+      ],
+      "toppings": [
+        "dulceleche",
+        "condensada",
+        "almendra"
+      ]
     },
     {
       "id": "laloca",
@@ -85,7 +133,19 @@
       "precio": 4.75,
       "emoji": "🤪",
       "imagen": "img/laloca.jpg",
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella",
+        "fresa",
+        "banano"
+      ],
+      "toppings": [
+        "condensada",
+        "hershey",
+        "oreo",
+        "marsh",
+        "mm"
+      ]
     },
     {
       "id": "tradicional",
@@ -95,7 +155,88 @@
       "precio": 3.0,
       "emoji": "🥞",
       "imagen": "img/tradicional.jpg",
-      "disponible": true
+      "disponible": true,
+      "relleno": [
+        "nutella",
+        "fresa",
+        "banano"
+      ],
+      "toppings": [
+        "hershey",
+        "marsh"
+      ]
+    }
+  ],
+  "personalizacion": [
+    {
+      "id": "nutella",
+      "nombre": "Nutella",
+      "relleno": true,
+      "topping": true,
+      "precio": 1.0
+    },
+    {
+      "id": "condensada",
+      "nombre": "Leche condensada",
+      "relleno": true,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "dulceleche",
+      "nombre": "Dulce de leche (caramelo)",
+      "relleno": true,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "oreo",
+      "nombre": "Oreo triturada",
+      "relleno": true,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "fresa",
+      "nombre": "Fresa",
+      "relleno": true,
+      "topping": true,
+      "precio": 0.75
+    },
+    {
+      "id": "banano",
+      "nombre": "Banano",
+      "relleno": true,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "hershey",
+      "nombre": "Hershey's syrup",
+      "relleno": false,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "marsh",
+      "nombre": "Marshmallows",
+      "relleno": false,
+      "topping": true,
+      "precio": 0.5
+    },
+    {
+      "id": "mm",
+      "nombre": "M&M's",
+      "relleno": false,
+      "topping": true,
+      "precio": 0.75
+    },
+    {
+      "id": "almendra",
+      "nombre": "Almendras",
+      "relleno": false,
+      "topping": true,
+      "precio": 0.75
     }
   ]
 }

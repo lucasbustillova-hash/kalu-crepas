@@ -43,6 +43,9 @@
         <h2>Registrar venta</h2>
         <p class="nota">Toca una crepa cada vez que la vendas. Se guarda con su costo de ese momento.</p>
         <div class="pos" id="v-pos"></div>
+        <h3 style="margin-top:1rem">Extras</h3>
+        <p class="nota">Si una crepa lleva porción extra (ej. extra Oreo), toca también el extra. Cambiar un ingrediente por otro no se cobra, así que no hay que registrarlo.</p>
+        <div class="acciones" id="v-extras"></div>
       </div>
 
       <div class="caja">
@@ -70,6 +73,18 @@
         <div class="tabla-scroll"><table id="c-resumen"></table></div>
       </div>
       <div id="c-lista"></div>
+      <div class="caja">
+        <h2>Rellenos y toppings para personalizar</h2>
+        <p class="nota">Esto es lo que el cliente puede cambiar o pedir extra en el menú. <b>Cambiar</b> un ingrediente por otro es gratis; cada <b>porción extra</b> se cobra al precio de esta tabla. La porción y el ingrediente sirven para saber cuánto les cuesta cada extra.</p>
+        <div class="tabla-scroll"><table id="x-tabla"></table></div>
+        <div class="fila-form" style="margin-top:.8rem">
+          <div class="campo" style="margin:0"><label for="nx-nombre">Nuevo relleno o topping</label><input id="nx-nombre" class="entrada" placeholder="Ej. Lotus"></div>
+          <div class="campo" style="margin:0"><label for="nx-precio">Precio extra</label><input id="nx-precio" type="number" min="0" step="0.05" class="entrada" placeholder="0.50"></div>
+          <div class="campo" style="margin:0"><label><input type="checkbox" id="nx-relleno"> Relleno</label><label><input type="checkbox" id="nx-topping" checked> Topping</label></div>
+          <div><button class="btn" id="nx-agregar">Agregar</button></div>
+        </div>
+      </div>
+
       <div class="caja">
         <h2>Agregar producto</h2>
         <div class="fila-form">

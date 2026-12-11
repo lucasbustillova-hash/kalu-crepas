@@ -239,3 +239,36 @@ td a { color: var(--rosa-osc); }
 .elige-fruta select { flex: 1; padding: .35rem .5rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); }
 .pos .foto { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto .3rem; }
 .entrada.estimado { border-color: #e0a800; background: #fff8e1; }
+
+/* ---------- Personalizar crepa ---------- */
+.acciones-tarjeta { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.acciones-tarjeta .btn { flex: 1; min-width: 96px; padding-left: .5rem; padding-right: .5rem; }
+.en-pedido { font-size: .82rem; font-weight: 700; color: var(--rosa-osc); background: #fdeef2; border-radius: 999px; padding: .15rem .6rem; }
+.pers-intro { display: flex; gap: .8rem; align-items: center; margin-bottom: .4rem; }
+.pers-intro .foto { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.pers-intro p { margin: 0; }
+.pers-seccion { margin: 1rem 0 .2rem; font-size: 1.05rem; }
+.pers-lista { display: grid; gap: .4rem; margin-top: .5rem; }
+.pers-op {
+  display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: .5rem .7rem;
+}
+.pers-op.activo { border-color: var(--rosa); background: #fff6f8; }
+.pers-nombre { font-weight: 600; }
+.pers-nombre small { display: block; font-weight: 400; color: var(--gris); font-size: .78rem; }
+.pers-nombre small span { font-weight: 700; margin-right: .3rem; text-transform: uppercase; font-size: .7rem; }
+.etq-inc { color: var(--verde); }
+.etq-sin { color: var(--rojo); }
+.etq-mas { color: var(--rosa-osc); }
+.contador button:disabled { opacity: .35; cursor: not-allowed; }
+.pers-cambios { background: var(--blanco); border-radius: 12px; padding: .7rem .9rem; margin: .6rem 0; font-size: .92rem; }
+.enlace { background: none; border: 0; color: var(--rosa-osc); text-decoration: underline; cursor: pointer; padding: .3rem 0 0; font-size: .85rem; }
+.pers-pie {
+  position: sticky; bottom: -1.2rem; background: var(--crema); padding: .8rem 0 .2rem;
+  display: flex; gap: .8rem; align-items: center; border-top: 1px solid var(--borde);
+}
+.pers-pie .btn { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--borde); border-radius: 999px; padding: .25rem .7rem; font-weight: 400 !important; font-size: .88rem; background: var(--blanco); cursor: pointer; }
+.chip:has(input:checked) { border-color: var(--rosa); background: #fdeef2; }
+.campo .chip input[type="checkbox"] { margin: 0; }

@@ -40,7 +40,7 @@
     <div class="modal">
       <div class="modal-cabeza">
         <h2 id="titulo-pedido">Tu pedido</h2>
-        <button class="cerrar" id="btn-cerrar" aria-label="Cerrar">×</button>
+        <button class="cerrar" data-cerrar="modal" aria-label="Cerrar">×</button>
       </div>
 
       <div id="resumen"></div>
@@ -101,6 +101,38 @@
           <p class="nota">Por Instagram copiamos tu pedido automáticamente: solo <b>pégalo</b> en el chat que se abre.</p>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal para personalizar una crepa -->
+  <div class="modal-fondo" id="modal-pers" role="dialog" aria-modal="true" aria-labelledby="pers-titulo">
+    <div class="modal">
+      <div class="modal-cabeza">
+        <h2 id="pers-titulo"></h2>
+        <button class="cerrar" data-cerrar="modal-pers" aria-label="Cerrar">×</button>
+      </div>
+      <div class="pers-intro">
+        <img id="pers-foto" class="foto" alt="">
+        <p id="pers-desc" class="nota"></p>
+      </div>
+      <div id="pers-cuerpo"></div>
+      <div class="campo">
+        <label for="pers-nota">¿Algo más para esta crepa?</label>
+        <input id="pers-nota" placeholder="Ej. poco dulce, bien doradita…" maxlength="140">
+      </div>
+      <div class="pers-cambios">
+        <strong>Tu crepa:</strong>
+        <div id="pers-resumen"></div>
+        <button type="button" class="enlace" id="pers-restablecer">Dejarla como viene en el menú</button>
+      </div>
+      <div class="pers-pie">
+        <span class="contador">
+          <button class="menos" id="pers-menos" aria-label="Una menos">−</button>
+          <span id="pers-cant">1</span>
+          <button id="pers-mas" aria-label="Una más">+</button>
+        </span>
+        <button class="btn" id="pers-agregar">Agregar al pedido</button>
+      </div>
     </div>
   </div>
 
