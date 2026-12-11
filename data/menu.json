@@ -1,0 +1,19 @@
+{
+  "negocio": {
+    "nombre": "Kalu Crepas",
+    "eslogan": "Crepas dulces y saladas hechas al momento",
+    "whatsapp": "5210000000000",
+    "instagram": "kalucrepas",
+    "moneda": "$",
+    "costoEnvio": 0,
+    "horario": "Mar a Dom · 5:00 pm – 10:00 pm"
+  },
+  "productos": [
+    { "id": "p1", "nombre": "Nutella con fresa", "descripcion": "Nutella, fresas frescas y azúcar glass.", "categoria": "Dulces", "precio": 85, "emoji": "🍓", "disponible": true },
+    { "id": "p2", "nombre": "Plátano y cajeta", "descripcion": "Plátano, cajeta y nuez picada.", "categoria": "Dulces", "precio": 75, "emoji": "🍌", "disponible": true },
+    { "id": "p3", "nombre": "Lechera y canela", "descripcion": "Leche condensada con canela, la clásica.", "categoria": "Dulces", "precio": 60, "emoji": "🥛", "disponible": true },
+    { "id": "p4", "nombre": "Jamón y queso", "descripcion": "Jamón de pavo y queso manchego gratinado.", "categoria": "Saladas", "precio": 80, "emoji": "🧀", "disponible": true },
+    { "id": "p5", "nombre": "Pollo con champiñones", "descripcion": "Pollo, champiñones, queso y crema.", "categoria": "Saladas", "precio": 95, "emoji": "🍄", "disponible": true },
+    { "id": "p6", "nombre": "Agua fresca", "descripcion": "Vaso de 500 ml, sabor del día.", "categoria": "Bebidas", "precio": 30, "emoji": "🥤", "disponible": true }
+  ]
+}

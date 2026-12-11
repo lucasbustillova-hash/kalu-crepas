@@ -1,1 +1,54 @@
-# kalu-crepas
+# 🥞 Kalu Crepas
+
+Sistema sencillo para la crepería, sin servidores ni mensualidades:
+
+| Página | Para quién | Qué hace |
+|---|---|---|
+| `index.html` | Clientes | Menú digital, carrito y envío del pedido por **WhatsApp** o **Instagram** con nombre, teléfono, dirección, referencias, ubicación de Google Maps, forma de pago y notas. |
+| `admin.html` | Ustedes | **Costo por crepa** según sus ingredientes, **registro de ventas del día**, gastos extra y **reportes de ganancia** por día, semana o mes. |
+
+## Cómo publicarlo gratis (GitHub Pages)
+
+1. En GitHub, entra al repositorio → **Settings** → **Pages**.
+2. En *Source* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
+3. En un par de minutos queda en `https://<tu-usuario>.github.io/kalu-crepas/`.
+   - Menú para clientes: esa dirección (ponla en la bio de Instagram, estado de WhatsApp o en un código QR).
+   - Panel: la misma dirección + `admin.html` (no la compartas).
+
+## Primeros pasos
+
+1. Abre `admin.html` → **⚙️ Ajustes**: pon el número de WhatsApp con código de país (México: `521` + 10 dígitos), el usuario de Instagram, horario, costo de envío y moneda.
+2. **🛒 Ingredientes**: cambia los precios de ejemplo por lo que realmente pagan (ej. *Nutella, 750 g, $140*). El sistema calcula el costo por gramo/ml/pieza.
+3. **🧮 Costo por crepa**: abre cada crepa y ajusta su receta (cuántos gramos lleva de cada cosa). Verás costo, ganancia, margen y un precio sugerido. Usa “Copiar receta de…” para no repetir la masa base.
+4. **⚙️ Ajustes → Descargar menu.json** y súbelo a la carpeta `data/` del repositorio (reemplazando el anterior) para que los clientes vean los cambios.
+
+## Día a día
+
+- En **💰 Ventas del día** toquen la crepa cada vez que la vendan (sean pedidos de WhatsApp, Instagram o en el local). Si se equivocan, usen **−1**.
+- Anoten **gastos extra** (gas, gasolina, hielo…). Los ingredientes no, porque ya van dentro del costo de cada crepa.
+- La tarjeta **Ganancia** muestra: vendido − costo de ingredientes − gastos extra.
+- En **📊 Reportes** ven la ganancia por día, productos más vendidos y pueden descargar un CSV para Excel.
+
+## Importante sobre los datos
+
+- Ventas, ingredientes y recetas se guardan **en el navegador del dispositivo** donde usan `admin.html` (no se suben a internet, así nadie ve sus costos). Usen siempre el mismo celular/computadora para registrar ventas.
+- Descarguen un **respaldo** cada semana (Ajustes → Descargar respaldo). Con él pueden pasar todo a otro dispositivo (Restaurar respaldo). Si borran los datos del navegador sin respaldo, se pierde el historial.
+- Al vender, se guarda el costo de ese momento, así el historial no cambia si después suben los precios de los ingredientes.
+
+## Sobre Instagram
+
+Instagram no permite mandar un mensaje ya escrito desde una página web, así que el menú **copia el pedido** y abre el chat de la cuenta: el cliente solo tiene que **pegarlo** y enviarlo. En WhatsApp el mensaje llega ya escrito.
+
+## Estructura
+
+```
+index.html        menú para clientes
+admin.html        panel de administración
+data/menu.json    productos y datos del negocio que ve el cliente (sin costos)
+css/styles.css    estilos
+js/comun.js       utilidades compartidas
+js/menu.js        lógica del menú y pedidos
+js/admin.js       costos, ventas y reportes
+```
+
+Para probarlo en tu computadora: `python3 -m http.server` dentro de la carpeta y abre `http://localhost:8000`.

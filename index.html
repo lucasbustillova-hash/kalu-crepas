@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalu Crepas · Menú</title>
+  <meta name="description" content="Menú digital de Kalu Crepas. Haz tu pedido por WhatsApp o Instagram.">
+  <meta name="theme-color" content="#e0577b">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1 id="nombre-negocio">Kalu Crepas</h1>
+    <p id="eslogan"></p>
+    <p class="horario" id="horario"></p>
+  </header>
+
+  <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
+
+  <main class="contenedor" id="menu">
+    <p class="vacio">Cargando menú…</p>
+  </main>
+
+  <footer class="pie">
+    <p id="redes"></p>
+  </footer>
+
+  <!-- Barra inferior del carrito -->
+  <div class="barra-carrito" id="barra-carrito">
+    <div class="contenedor">
+      <div><strong id="barra-cant">0 productos</strong><br><span id="barra-total">$0</span></div>
+      <button class="btn" id="btn-ver-pedido">Ver pedido</button>
+    </div>
+  </div>
+
+  <!-- Modal del pedido -->
+  <div class="modal-fondo" id="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-pedido">
+    <div class="modal">
+      <div class="modal-cabeza">
+        <h2 id="titulo-pedido">Tu pedido</h2>
+        <button class="cerrar" id="btn-cerrar" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="resumen"></div>
+
+      <form id="form-pedido" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre *</label>
+          <input id="f-nombre" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-telefono">Teléfono de contacto *</label>
+          <input id="f-telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="campo">
+          <label>¿Cómo lo quieres?</label>
+          <div class="opciones">
+            <label><input type="radio" name="entrega" value="domicilio" checked><span>🛵 A domicilio</span></label>
+            <label><input type="radio" name="entrega" value="recoger"><span>🏪 Paso a recoger</span></label>
+          </div>
+        </div>
+
+        <div id="bloque-domicilio">
+          <div class="campo">
+            <label for="f-direccion">Dirección *</label>
+            <textarea id="f-direccion" autocomplete="street-address" placeholder="Calle, número, colonia"></textarea>
+          </div>
+          <div class="campo">
+            <label for="f-referencias">Referencias</label>
+            <input id="f-referencias" placeholder="Ej. casa azul, portón negro, frente a la tienda">
+          </div>
+          <div class="campo">
+            <button type="button" class="btn sec bloque" id="btn-ubicacion">📍 Compartir mi ubicación actual</button>
+            <div id="ubicacion-estado" class="ubicacion-ok"></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="f-pago">Forma de pago</label>
+          <select id="f-pago">
+            <option>Efectivo</option>
+            <option>Transferencia</option>
+            <option>Tarjeta (terminal)</option>
+          </select>
+        </div>
+        <div class="campo" id="bloque-cambio">
+          <label for="f-cambio">¿Con cuánto pagas? (para llevar cambio)</label>
+          <input id="f-cambio" type="number" min="0" inputmode="decimal">
+        </div>
+        <div class="campo">
+          <label for="f-notas">Notas del pedido</label>
+          <textarea id="f-notas" placeholder="Ej. sin nuez, extra fresa…"></textarea>
+        </div>
+
+        <div class="botones-envio">
+          <button type="button" class="btn verde" id="btn-whatsapp">Enviar pedido por WhatsApp</button>
+          <button type="button" class="btn ig" id="btn-instagram">Enviar pedido por Instagram</button>
+          <p class="nota">Por Instagram copiamos tu pedido automáticamente: solo <b>pégalo</b> en el chat que se abre.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
