@@ -4,7 +4,7 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v1';
+  const CLAVE = 'kalu-admin-v2';
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -29,17 +29,24 @@
     const ingredientes = ingredientesEjemplo();
     const porNombre = Object.fromEntries(ingredientes.map((i) => [i.nombre, i.id]));
     const r = (pares) => pares.map(([n, cant]) => ({ ing: porNombre[n], cant })).filter((x) => x.ing);
-    const base = [['Harina de trigo', 40], ['Leche', 80], ['Huevo', 0.5], ['Mantequilla', 5], ['Empaque (charola + servilleta)', 1]];
+    // Cantidades aproximadas por 1 crepa: ajústalas a como las preparan.
+    const vainilla = [['Harina de trigo', 35], ['Leche', 70], ['Huevo', 0.4], ['Mantequilla', 5], ['Azúcar', 5], ['Extracto de vainilla', 1]];
+    const chocolate = [['Harina de trigo', 32], ['Leche', 70], ['Huevo', 0.4], ['Mantequilla', 5], ['Azúcar', 7], ['Cacao en polvo', 5]];
+    const empaque = [['Charola + tenedor + servilleta', 1]];
+    const frutaElegida = [['Fresa', 50]];
+    const frutaMixta = [['Fresa', 30], ['Plátano', 40]];
     const recetas = {
-      p1: [...base, ['Nutella', 35], ['Fresa', 60], ['Azúcar glass', 5]],
-      p2: [...base, ['Plátano', 100], ['Cajeta', 40], ['Nuez picada', 10]],
-      p3: [...base, ['Leche condensada', 40], ['Canela molida', 1]],
-      p4: [...base, ['Jamón de pavo', 50], ['Queso manchego', 40]],
-      p5: [...base, ['Pollo deshebrado', 70], ['Champiñones', 40], ['Queso manchego', 30], ['Crema', 20]],
-      p6: [['Agua fresca preparada', 500], ['Vaso con tapa', 1]],
+      chelita: [...vainilla, ['Leche condensada', 30], ...frutaElegida, ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
+      morenita: [...chocolate, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
+      caramelito: [...vainilla, ['Nutella', 30], ...frutaElegida, ['Leche condensada', 15], ['Caramelo', 15], ...empaque],
+      ohlala: [...vainilla, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Oreo', 15], ["M&M's", 15], ...empaque],
+      blackwhite: [...chocolate, ['Leche condensada', 30], ['Oreo', 15], ['Leche condensada', 15], ['Oreo', 10], ...empaque],
+      almendrita: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Dulce de leche', 15], ['Leche condensada', 15], ['Almendras fileteadas', 8], ...empaque],
+      laloca: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Leche condensada', 15], ["Hershey's syrup", 15], ['Oreo', 10], ['Mini marshmallows', 8], ["M&M's", 10], ...empaque],
+      tradicional: [...vainilla, ['Nutella', 30], ...frutaMixta, ["Hershey's syrup", 15], ['Mini marshmallows', 10], ...empaque],
     };
     return {
-      version: 1,
+      version: 2,
       negocio: { margenObjetivo: 65, ...menu.negocio },
       ingredientes,
       productos: (menu.productos || []).map((p) => ({ ...p, receta: r(recetas[p.id] || []) })),
@@ -49,15 +56,15 @@
   }
 
   function ingredientesEjemplo() {
-    // Precios de EJEMPLO: cámbialos por los que realmente pagas.
+    // Precios APROXIMADOS de supermercado: cámbialos por lo que realmente pagan.
     return [
-      ['Harina de trigo', 1000, 'g', 32], ['Leche', 1000, 'ml', 28], ['Huevo', 30, 'pz', 95],
-      ['Mantequilla', 90, 'g', 28], ['Nutella', 750, 'g', 140], ['Fresa', 500, 'g', 45],
-      ['Plátano', 1000, 'g', 25], ['Cajeta', 660, 'g', 65], ['Nuez picada', 100, 'g', 38],
-      ['Leche condensada', 375, 'g', 32], ['Canela molida', 50, 'g', 22], ['Azúcar glass', 500, 'g', 25],
-      ['Jamón de pavo', 250, 'g', 48], ['Queso manchego', 400, 'g', 98], ['Pollo deshebrado', 1000, 'g', 145],
-      ['Champiñones', 200, 'g', 32], ['Crema', 450, 'ml', 38], ['Agua fresca preparada', 4000, 'ml', 60],
-      ['Empaque (charola + servilleta)', 50, 'pz', 150], ['Vaso con tapa', 50, 'pz', 85],
+      ['Harina de trigo', 2268, 'g', 4.50], ['Leche', 3785, 'ml', 4.00], ['Huevo', 12, 'pz', 4.00],
+      ['Mantequilla', 454, 'g', 5.00], ['Azúcar', 1814, 'g', 3.50], ['Extracto de vainilla', 59, 'ml', 5.00],
+      ['Cacao en polvo', 227, 'g', 4.00], ['Nutella', 750, 'g', 7.50], ['Leche condensada', 397, 'g', 2.50],
+      ['Mini marshmallows', 283, 'g', 2.00], ["Hershey's syrup", 680, 'g', 3.50], ['Oreo', 432, 'g', 4.50],
+      ["M&M's", 283, 'g', 4.50], ['Dulce de leche', 370, 'g', 4.00], ['Caramelo', 567, 'g', 4.00],
+      ['Almendras fileteadas', 170, 'g', 4.50], ['Fresa', 454, 'g', 3.50], ['Plátano', 1000, 'g', 1.50],
+      ['Charola + tenedor + servilleta', 100, 'pz', 15.00],
     ].map(([nombre, cantidad, unidad, precio]) => ({ id: Kalu.id(), nombre, cantidad, unidad, precio }));
   }
 
@@ -74,12 +81,14 @@
 
   function precioSugerido(costo) {
     const m = Math.min(95, Math.max(1, Number(estado.negocio.margenObjetivo) || 65)) / 100;
-    return Math.ceil(costo / (1 - m) / 5) * 5; // redondeado a múltiplos de 5
+    const paso = Number(estado.negocio.redondeo) || 0.25;
+    return Math.ceil(costo / (1 - m) / paso) * paso; // redondeado hacia arriba (por defecto a 25 centavos)
   }
 
   function etiquetaMargen(pct) {
-    const clase = pct >= 60 ? 'buena' : pct >= 40 ? 'media' : 'mala';
-    return `<span class="etiqueta ${clase}">${pct.toFixed(0)}%</span>`;
+    const r = Math.round(pct);
+    const clase = r >= 60 ? 'buena' : r >= 40 ? 'media' : 'mala';
+    return `<span class="etiqueta ${clase}">${r}%</span>`;
   }
 
   function dia(fecha) {
@@ -123,7 +132,7 @@
     $('v-pos').innerHTML = estado.productos.length
       ? estado.productos.map((p) => `
         <button data-vender="${esc(p.id)}">
-          <span class="emoji">${esc(p.emoji || '🥞')}</span>
+          ${p.imagen ? `<img class="foto" src="${esc(p.imagen)}" alt="">` : `<span class="emoji">${esc(p.emoji || '🥞')}</span>`}
           <span class="nom">${esc(p.nombre)}</span>
           <span class="pre">${din(p.precio)}</span>
         </button>`).join('')
@@ -237,6 +246,7 @@
           </div>
           <div class="campo"><label>Descripción (se ve en el menú)</label><input class="entrada" data-campo="descripcion" value="${esc(p.descripcion || '')}"></div>
           <div class="campo"><label><input type="checkbox" data-campo="disponible" ${p.disponible === false ? '' : 'checked'}> Disponible en el menú</label></div>
+          <div class="campo"><label><input type="checkbox" data-campo="eligeFruta" ${p.eligeFruta ? 'checked' : ''}> El cliente elige la fruta</label></div>
 
           <h3>Receta (por 1 pieza)</h3>
           <div class="tabla-scroll">
@@ -282,7 +292,7 @@
     if (!p) return;
     if (el.dataset.campo) {
       const campo = el.dataset.campo;
-      if (campo === 'disponible') p.disponible = el.checked;
+      if (campo === 'disponible' || campo === 'eligeFruta') p[campo] = el.checked;
       else if (campo === 'precio') p.precio = parseFloat(el.value) || 0;
       else p[campo] = el.value.trim();
     } else if (el.dataset.receta !== undefined) {
@@ -323,8 +333,8 @@
     const nombre = $('np-nombre').value.trim();
     if (!nombre) return Kalu.aviso('Escribe el nombre del producto');
     const nuevo = {
-      id: Kalu.id(), nombre, descripcion: '', categoria: $('np-cat').value.trim() || 'Dulces',
-      precio: parseFloat($('np-precio').value) || 0, emoji: '🥞', disponible: true, receta: [],
+      id: Kalu.id(), nombre, descripcion: '', categoria: $('np-cat').value.trim() || 'Crepas',
+      precio: parseFloat($('np-precio').value) || 0, emoji: '🥞', disponible: true, eligeFruta: false, receta: [],
     };
     estado.productos.push(nuevo);
     ['np-nombre', 'np-cat', 'np-precio'].forEach((i) => { $(i).value = ''; });
@@ -475,10 +485,13 @@
 
   /* ---------------- Ajustes ---------------- */
 
-  const CAMPOS_NEGOCIO = { nombre: 'a-nombre', eslogan: 'a-eslogan', horario: 'a-horario', whatsapp: 'a-whatsapp', instagram: 'a-instagram', moneda: 'a-moneda', costoEnvio: 'a-envio', margenObjetivo: 'a-margen' };
+  const CAMPOS_NEGOCIO = { nombre: 'a-nombre', eslogan: 'a-eslogan', horario: 'a-horario', whatsapp: 'a-whatsapp', instagram: 'a-instagram', moneda: 'a-moneda', costoEnvio: 'a-envio', margenObjetivo: 'a-margen', frutas: 'a-frutas' };
 
   function pintarAjustes() {
-    Object.entries(CAMPOS_NEGOCIO).forEach(([k, id]) => { $(id).value = estado.negocio[k] ?? ''; });
+    Object.entries(CAMPOS_NEGOCIO).forEach(([k, id]) => {
+      const v = estado.negocio[k];
+      $(id).value = Array.isArray(v) ? v.join(', ') : (v ?? '');
+    });
     $('a-ultimo-respaldo').textContent = estado.ultimoRespaldo
       ? `Último respaldo: ${new Date(estado.ultimoRespaldo).toLocaleString('es-MX')}`
       : 'Aún no has descargado ningún respaldo.';
@@ -494,6 +507,7 @@
     n.moneda = $('a-moneda').value.trim() || '$';
     n.costoEnvio = parseFloat($('a-envio').value) || 0;
     n.margenObjetivo = Math.min(95, Math.max(1, parseFloat($('a-margen').value) || 65));
+    n.frutas = $('a-frutas').value.split(',').map((f) => f.trim()).filter(Boolean);
     guardar();
     aplicarNegocio();
     pintarAjustes();

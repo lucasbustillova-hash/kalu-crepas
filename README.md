@@ -17,9 +17,10 @@ Sistema sencillo para la crepería, sin servidores ni mensualidades:
 
 ## Primeros pasos
 
-1. Abre `admin.html` → **⚙️ Ajustes**: pon el número de WhatsApp con código de país (México: `521` + 10 dígitos), el usuario de Instagram, horario, costo de envío y moneda.
-2. **🛒 Ingredientes**: cambia los precios de ejemplo por lo que realmente pagan (ej. *Nutella, 750 g, $140*). El sistema calcula el costo por gramo/ml/pieza.
+1. Abre `admin.html` → **⚙️ Ajustes**: pon el número de WhatsApp con código de país (Estados Unidos: `1` + 10 dígitos, ej. `13475551234`), el usuario de Instagram, horario, costo de envío y moneda.
+2. **🛒 Ingredientes**: cambia los precios de ejemplo por lo que realmente pagan (ej. *Nutella, 750 g, $7.50*). El sistema calcula el costo por gramo/ml/pieza.
 3. **🧮 Costo por crepa**: abre cada crepa y ajusta su receta (cuántos gramos lleva de cada cosa). Verás costo, ganancia, margen y un precio sugerido. Usa “Copiar receta de…” para no repetir la masa base.
+   - En **Ajustes** está la lista de frutas que el cliente puede elegir (Fresa, Plátano, Fresa y plátano); en cada crepa se marca si “El cliente elige la fruta”.
 4. **⚙️ Ajustes → Descargar menu.json** y súbelo a la carpeta `data/` del repositorio (reemplazando el anterior) para que los clientes vean los cambios.
 
 ## Día a día
@@ -44,6 +45,7 @@ Instagram no permite mandar un mensaje ya escrito desde una página web, así qu
 ```
 index.html        menú para clientes
 admin.html        panel de administración
+img/              fotos de las crepas y logo
 data/menu.json    productos y datos del negocio que ve el cliente (sin costos)
 css/styles.css    estilos
 js/comun.js       utilidades compartidas

@@ -1,19 +1,22 @@
 {
   "negocio": {
-    "nombre": "Kalu Crepas",
-    "eslogan": "Crepas dulces y saladas hechas al momento",
-    "whatsapp": "5210000000000",
+    "nombre": "KaLu Crepes",
+    "eslogan": "Endulzamos tu día",
+    "whatsapp": "",
     "instagram": "kalu_crepas",
     "moneda": "$",
     "costoEnvio": 0,
-    "horario": "Mar a Dom · 5:00 pm – 10:00 pm"
+    "horario": "",
+    "frutas": ["Fresa", "Plátano", "Fresa y plátano"]
   },
   "productos": [
-    { "id": "p1", "nombre": "Nutella con fresa", "descripcion": "Nutella, fresas frescas y azúcar glass.", "categoria": "Dulces", "precio": 85, "emoji": "🍓", "disponible": true },
-    { "id": "p2", "nombre": "Plátano y cajeta", "descripcion": "Plátano, cajeta y nuez picada.", "categoria": "Dulces", "precio": 75, "emoji": "🍌", "disponible": true },
-    { "id": "p3", "nombre": "Lechera y canela", "descripcion": "Leche condensada con canela, la clásica.", "categoria": "Dulces", "precio": 60, "emoji": "🥛", "disponible": true },
-    { "id": "p4", "nombre": "Jamón y queso", "descripcion": "Jamón de pavo y queso manchego gratinado.", "categoria": "Saladas", "precio": 80, "emoji": "🧀", "disponible": true },
-    { "id": "p5", "nombre": "Pollo con champiñones", "descripcion": "Pollo, champiñones, queso y crema.", "categoria": "Saladas", "precio": 95, "emoji": "🍄", "disponible": true },
-    { "id": "p6", "nombre": "Agua fresca", "descripcion": "Vaso de 500 ml, sabor del día.", "categoria": "Bebidas", "precio": 30, "emoji": "🥤", "disponible": true }
+    { "id": "chelita", "nombre": "Chelita", "descripcion": "Tortilla de vainilla con relleno de leche condensada y fruta de tu elección. Topping de leche condensada y marshmallows.", "categoria": "Crepas", "precio": 3.25, "emoji": "🍬", "imagen": "img/chelita.jpg", "eligeFruta": true, "disponible": true },
+    { "id": "morenita", "nombre": "Morenita", "descripcion": "Tortilla de chocolate con relleno de Nutella y fruta de tu elección. Topping de Hershey's, leche condensada y marshmallows.", "categoria": "Crepas", "precio": 4.00, "emoji": "🍫", "imagen": "img/morenita.jpg", "eligeFruta": true, "disponible": true },
+    { "id": "caramelito", "nombre": "Caramelito", "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta de tu elección. Topping de leche condensada y caramelo.", "categoria": "Crepas", "precio": 4.00, "emoji": "🍮", "imagen": "img/caramelito.jpg", "eligeFruta": true, "disponible": true },
+    { "id": "ohlala", "nombre": "Oh la la", "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta de tu elección. Topping de Hershey's syrup, Oreo triturada y M&M's.", "categoria": "Crepas", "precio": 4.25, "emoji": "🍪", "imagen": "img/ohlala.jpg", "eligeFruta": true, "disponible": true },
+    { "id": "blackwhite", "nombre": "Black and White", "descripcion": "Tortilla de chocolate con relleno de leche condensada y Oreo triturada. Topping de leche condensada y Oreo triturada.", "categoria": "Crepas", "precio": 3.75, "emoji": "🖤", "imagen": "img/blackwhite.jpg", "disponible": true },
+    { "id": "almendrita", "nombre": "Almendrita", "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de dulce de leche, leche condensada y almendras.", "categoria": "Crepas", "precio": 4.50, "emoji": "🌰", "imagen": "img/almendrita.jpg", "disponible": true },
+    { "id": "laloca", "nombre": "La Loca", "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de leche condensada, Hershey's syrup, Oreo, marshmallows y M&M's.", "categoria": "Crepas", "precio": 4.75, "emoji": "🤪", "imagen": "img/laloca.jpg", "disponible": true },
+    { "id": "tradicional", "nombre": "Tradicional", "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de Hershey's syrup y marshmallows.", "categoria": "Crepas", "precio": 3.00, "emoji": "🥞", "imagen": "img/tradicional.jpg", "disponible": true }
   ]
 }

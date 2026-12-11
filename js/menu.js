@@ -5,7 +5,8 @@
 
   let negocio = {};
   let productos = [];
-  const carrito = {}; // id -> cantidad
+  const carrito = {}; // clave (id o id|fruta) -> cantidad
+  const frutaElegida = {}; // id -> fruta seleccionada en la tarjeta
   let ubicacion = null; // { lat, lng }
 
   init();
@@ -29,6 +30,7 @@
   function pintarEncabezado() {
     document.title = `${negocio.nombre || 'Menú'} · Menú`;
     $('nombre-negocio').textContent = negocio.nombre || '';
+    if (negocio.logo !== '') $('logo').src = negocio.logo || 'img/logo.jpg';
     $('eslogan').textContent = negocio.eslogan || '';
     $('horario').textContent = negocio.horario || '';
     const redes = [];
@@ -59,16 +61,24 @@
     const agotado = p.disponible === false;
     return `
       <article class="tarjeta ${agotado ? 'agotado' : ''}">
-        <div class="emoji">${Kalu.escapar(p.emoji || '🥞')}</div>
+        ${p.imagen
+    ? `<img class="foto" src="${Kalu.escapar(p.imagen)}" alt="${Kalu.escapar(p.nombre)}" loading="lazy">`
+    : `<div class="emoji">${Kalu.escapar(p.emoji || '🥞')}</div>`}
         <div class="info">
           <h3>${Kalu.escapar(p.nombre)}</h3>
           ${p.descripcion ? `<p>${Kalu.escapar(p.descripcion)}</p>` : ''}
+          ${p.eligeFruta && frutas().length && !agotado ? `
+            <label class="elige-fruta">Fruta:
+              <select data-fruta="${Kalu.escapar(p.id)}">
+                ${frutas().map((f) => `<option ${f === fruta(p.id) ? 'selected' : ''}>${Kalu.escapar(f)}</option>`).join('')}
+              </select>
+            </label>` : ''}
           <div class="fila">
             <span class="precio">${Kalu.dinero(p.precio)}</span>
             ${agotado ? '<span class="nota">Agotado</span>' : `
-            <div class="contador" data-id="${Kalu.escapar(p.id)}">
+            <div class="contador" data-id="${Kalu.escapar(clave(p))}" data-prod="${Kalu.escapar(p.id)}">
               <button class="menos" data-acc="-" aria-label="Quitar uno">−</button>
-              <span>${carrito[p.id] || 0}</span>
+              <span>${carrito[clave(p)] || 0}</span>
               <button data-acc="+" aria-label="Agregar uno">+</button>
             </div>`}
           </div>
@@ -76,23 +86,28 @@
       </article>`;
   }
 
+  const frutas = () => (Array.isArray(negocio.frutas) ? negocio.frutas : []);
+  const fruta = (idProd) => frutaElegida[idProd] || frutas()[0] || '';
+  const clave = (p) => (p.eligeFruta && frutas().length ? `${p.id}|${fruta(p.id)}` : p.id);
+
   function slug(s) {
     return String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-');
   }
 
-  function cambiar(idProd, delta) {
-    carrito[idProd] = Math.max(0, (carrito[idProd] || 0) + delta);
-    if (!carrito[idProd]) delete carrito[idProd];
-    document.querySelectorAll(`.contador[data-id="${CSS.escape(idProd)}"] span`)
-      .forEach((s) => { s.textContent = carrito[idProd] || 0; });
+  function cambiar(k, delta) {
+    carrito[k] = Math.max(0, (carrito[k] || 0) + delta);
+    if (!carrito[k]) delete carrito[k];
+    document.querySelectorAll(`.contador[data-id="${CSS.escape(k)}"] span`)
+      .forEach((s) => { s.textContent = carrito[k] || 0; });
     actualizarBarra();
     if ($('modal').classList.contains('abierto')) pintarResumen();
   }
 
   function lineas() {
-    return Object.entries(carrito).map(([idProd, cant]) => {
+    return Object.entries(carrito).map(([k, cant]) => {
+      const [idProd, frutaSel] = k.split('|');
       const p = productos.find((x) => x.id === idProd);
-      return p ? { ...p, cant, subtotal: p.precio * cant } : null;
+      return p ? { ...p, clave: k, fruta: frutaSel || '', cant, subtotal: p.precio * cant } : null;
     }).filter(Boolean);
   }
 
@@ -119,8 +134,8 @@
     }
     $('resumen').innerHTML = t.items.map((l) => `
       <div class="resumen-item">
-        <span>${Kalu.escapar(l.emoji || '')} ${Kalu.escapar(l.nombre)}</span>
-        <span class="contador" data-id="${Kalu.escapar(l.id)}">
+        <span>${Kalu.escapar(l.nombre)}${l.fruta ? `<br><small class="nota">con ${Kalu.escapar(l.fruta)}</small>` : ''}</span>
+        <span class="contador" data-id="${Kalu.escapar(l.clave)}">
           <button class="menos" data-acc="-" aria-label="Quitar uno">−</button>
           <span>${l.cant}</span>
           <button data-acc="+" aria-label="Agregar uno">+</button>
@@ -178,7 +193,7 @@
     const l = [];
     l.push(`🥞 *Nuevo pedido · ${negocio.nombre || ''}*`);
     l.push('');
-    t.items.forEach((i) => l.push(`• ${i.cant} x ${i.nombre} — ${Kalu.dinero(i.subtotal)}`));
+    t.items.forEach((i) => l.push(`• ${i.cant} x ${i.nombre}${i.fruta ? ` (fruta: ${i.fruta})` : ''} — ${Kalu.dinero(i.subtotal)}`));
     if (t.envio) l.push(`• Envío — ${Kalu.dinero(t.envio)}`);
     l.push(`*Total: ${Kalu.dinero(t.total)}*`);
     l.push('');
@@ -249,6 +264,16 @@
       cambiar(b.parentElement.dataset.id, b.dataset.acc === '+' ? 1 : -1);
     });
 
+    $('menu').addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-fruta]');
+      if (!sel) return;
+      const p = productos.find((x) => x.id === sel.dataset.fruta);
+      frutaElegida[p.id] = sel.value;
+      const cont = sel.closest('.tarjeta').querySelector('.contador');
+      cont.dataset.id = clave(p);
+      cont.querySelector('span').textContent = carrito[clave(p)] || 0;
+    });
+
     $('categorias').addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -271,6 +296,8 @@
     $('btn-instagram').addEventListener('click', enviarInstagram);
 
     if (!negocio.instagram) $('btn-instagram').style.display = 'none';
+    if (!negocio.whatsapp) $('btn-whatsapp').style.display = 'none';
+    if (categorias().length < 2) $('categorias').style.display = 'none';
     mostrarCambio();
   }
 })();
