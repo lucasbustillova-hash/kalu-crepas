@@ -4,8 +4,8 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v5';
-  const CLAVES_ANTERIORES = ['kalu-admin-v4', 'kalu-admin-v3', 'kalu-admin-v2', 'kalu-admin-v1'];
+  const CLAVE = 'kalu-admin-v6';
+  const CLAVES_ANTERIORES = ['kalu-admin-v5', 'kalu-admin-v4', 'kalu-admin-v3', 'kalu-admin-v2', 'kalu-admin-v1'];
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -32,7 +32,7 @@
     const r = (pares) => pares.map(([n, cant]) => ({ ing: porNombre[n], cant })).filter((x) => x.ing);
     // Cantidades aproximadas por 1 crepa: ajústalas a como las preparan.
     const vainilla = [['Harina multiuso', 35], ['Leche', 70], ['Huevo', 0.4], ['Azúcar', 5], ['Margarina Mazola', 5], ['Vainilla clara', 1]];
-    const chocolate = [['Harina multiuso', 32], ['Leche', 65], ['Huevo', 0.4], ['Azúcar', 3], ['Margarina Mazola', 5], ['Chocolate Chocopanda', 15]];
+    const chocolate = [['Harina multiuso', 32], ['Leche', 65], ['Huevo', 0.4], ['Azúcar', 3], ['Margarina Mazola', 5], ['Chocolate en polvo Choco Panda', 8]];
     const empaque = [['Bandeja', 1], ['Tenedor', 1]];
     const frutaElegida = [['Fresa', 50]];
     const frutaMixta = [['Fresa', 30], ['Banano', 40]];
@@ -64,7 +64,7 @@
       ['Leche', 1000, 'ml', 1.80, SS + 'Leche UHT Salud Entera 1000 mL'],
       ['Huevo', 30, 'pz', 6.05, SS + 'Huevo Selectos Grande Rojo 30 un'],
       ['Vainilla clara', 200, 'ml', 1.00, SS + 'Esencia De La Familia Vainilla Blanca 200 g'],
-      ['Chocolate Chocopanda', 380, 'g', 3.20, SS + 'Sirope Best Chocopanda 380 g (para la tortilla de chocolate)'],
+      ['Chocolate en polvo Choco Panda', 400, 'g', 2.45, SS + 'Chocolate Bote 400 g Choco Panda, en polvo (para la tortilla de chocolate)'],
       ['Margarina Mazola', 400, 'g', 1.70, SS + 'Margarina Mazola En Barra 400 g'],
       ['Azúcar', 1000, 'g', 1.05, SS + 'Azúcar Blanca Del Cañal 1000 g'],
       ['Nutella', 650, 'g', 12.45, SS + 'Nutella 650 g (también 350 g a $7.15)'],
