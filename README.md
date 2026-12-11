@@ -7,13 +7,15 @@ Sistema sencillo para la crepería, sin servidores ni mensualidades:
 | `index.html` | Clientes | Menú digital, **crepas personalizables** (cambiar relleno o toppings, quitar, pedir porción extra), carrito y envío del pedido por **WhatsApp** o **Instagram** con nombre, teléfono, dirección, referencias, ubicación de Google Maps, forma de pago y notas. |
 | `admin.html` | Ustedes | **Costo por crepa** según sus ingredientes, **registro de ventas del día**, gastos extra y **reportes de ganancia** por día, semana o mes. |
 
-## Cómo publicarlo gratis (GitHub Pages)
+## Cómo publicarlo gratis (Netlify)
 
-1. En GitHub, entra al repositorio → **Settings** → **Pages**.
-2. En *Source* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
-3. En un par de minutos queda en `https://<tu-usuario>.github.io/kalu-crepas/`.
+1. Entra a https://app.netlify.com/signup y elige **Sign up with GitHub**.
+2. **Add new project** → **Import an existing project** → **GitHub** → elige el repositorio `kalu-crepas` (puede seguir privado).
+3. Deja vacíos *Build command* y *Publish directory* (ya los define `netlify.toml`) y presiona **Deploy**.
+4. En **Project configuration → Change project name** pon `kalucrepes` → queda en `https://kalucrepes.netlify.app/`.
    - Menú para clientes: esa dirección (ponla en la bio de Instagram, estado de WhatsApp o en un código QR).
-   - Panel: la misma dirección + `admin.html` (no la compartas).
+   - Panel: la misma dirección + `admin.html` (no la compartas; no aparece en Google).
+5. Cada cambio que se una a `main` se publica solo en un minuto.
 
 ## Primeros pasos
 
