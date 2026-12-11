@@ -4,7 +4,7 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v2';
+  const CLAVE = 'kalu-admin-v3';
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -34,7 +34,7 @@
     const chocolate = [['Harina de trigo', 32], ['Leche', 70], ['Huevo', 0.4], ['Mantequilla', 5], ['Azúcar', 7], ['Cacao en polvo', 5]];
     const empaque = [['Charola + tenedor + servilleta', 1]];
     const frutaElegida = [['Fresa', 50]];
-    const frutaMixta = [['Fresa', 30], ['Plátano', 40]];
+    const frutaMixta = [['Fresa', 30], ['Banano (guineo)', 40]];
     const recetas = {
       chelita: [...vainilla, ['Leche condensada', 30], ...frutaElegida, ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
       morenita: [...chocolate, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
@@ -63,7 +63,7 @@
       ['Cacao en polvo', 227, 'g', 4.00], ['Nutella', 750, 'g', 7.50], ['Leche condensada', 397, 'g', 2.50],
       ['Mini marshmallows', 283, 'g', 2.00], ["Hershey's syrup", 680, 'g', 3.50], ['Oreo', 432, 'g', 4.50],
       ["M&M's", 283, 'g', 4.50], ['Dulce de leche', 370, 'g', 4.00], ['Caramelo', 567, 'g', 4.00],
-      ['Almendras fileteadas', 170, 'g', 4.50], ['Fresa', 454, 'g', 3.50], ['Plátano', 1000, 'g', 1.50],
+      ['Almendras fileteadas', 170, 'g', 4.50], ['Fresa', 454, 'g', 3.50], ['Banano (guineo)', 1000, 'g', 1.50],
       ['Charola + tenedor + servilleta', 100, 'pz', 15.00],
     ].map(([nombre, cantidad, unidad, precio]) => ({ id: Kalu.id(), nombre, cantidad, unidad, precio }));
   }
