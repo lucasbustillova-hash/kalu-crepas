@@ -1,0 +1,101 @@
+{
+  "negocio": {
+    "nombre": "KaLu Crepes",
+    "eslogan": "Endulzamos tu día",
+    "whatsapp": "50360775107",
+    "instagram": "kalu_crepas",
+    "moneda": "$",
+    "costoEnvio": 0,
+    "horario": "",
+    "frutas": [
+      "Fresa",
+      "Banano"
+    ]
+  },
+  "productos": [
+    {
+      "id": "chelita",
+      "nombre": "Chelita",
+      "descripcion": "Tortilla de vainilla con relleno de leche condensada y fruta de tu elección. Topping de leche condensada y marshmallows.",
+      "categoria": "Crepas",
+      "precio": 3.25,
+      "emoji": "🍬",
+      "imagen": "img/chelita.jpg",
+      "eligeFruta": true,
+      "disponible": true
+    },
+    {
+      "id": "morenita",
+      "nombre": "Morenita",
+      "descripcion": "Tortilla de chocolate con relleno de Nutella y fruta de tu elección. Topping de Hershey's, leche condensada y marshmallows.",
+      "categoria": "Crepas",
+      "precio": 4.0,
+      "emoji": "🍫",
+      "imagen": "img/morenita.jpg",
+      "eligeFruta": true,
+      "disponible": true
+    },
+    {
+      "id": "caramelito",
+      "nombre": "Caramelito",
+      "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta de tu elección. Topping de leche condensada y caramelo.",
+      "categoria": "Crepas",
+      "precio": 4.0,
+      "emoji": "🍮",
+      "imagen": "img/caramelito.jpg",
+      "eligeFruta": true,
+      "disponible": true
+    },
+    {
+      "id": "ohlala",
+      "nombre": "Oh la la",
+      "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta de tu elección. Topping de Hershey's syrup, Oreo triturada y M&M's.",
+      "categoria": "Crepas",
+      "precio": 4.25,
+      "emoji": "🍪",
+      "imagen": "img/ohlala.jpg",
+      "eligeFruta": true,
+      "disponible": true
+    },
+    {
+      "id": "blackwhite",
+      "nombre": "Black and White",
+      "descripcion": "Tortilla de chocolate con relleno de leche condensada y Oreo triturada. Topping de leche condensada y Oreo triturada.",
+      "categoria": "Crepas",
+      "precio": 3.75,
+      "emoji": "🖤",
+      "imagen": "img/blackwhite.jpg",
+      "disponible": true
+    },
+    {
+      "id": "almendrita",
+      "nombre": "Almendrita",
+      "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de dulce de leche, leche condensada y almendras.",
+      "categoria": "Crepas",
+      "precio": 4.5,
+      "emoji": "🌰",
+      "imagen": "img/almendrita.jpg",
+      "disponible": true
+    },
+    {
+      "id": "laloca",
+      "nombre": "La Loca",
+      "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de leche condensada, Hershey's syrup, Oreo, marshmallows y M&M's.",
+      "categoria": "Crepas",
+      "precio": 4.75,
+      "emoji": "🤪",
+      "imagen": "img/laloca.jpg",
+      "disponible": true
+    },
+    {
+      "id": "tradicional",
+      "nombre": "Tradicional",
+      "descripcion": "Tortilla de vainilla con relleno de Nutella y fruta mixta. Topping de Hershey's syrup y marshmallows.",
+      "categoria": "Crepas",
+      "precio": 3.0,
+      "emoji": "🥞",
+      "imagen": "img/tradicional.jpg",
+      "disponible": true
+    }
+  ]
+}
