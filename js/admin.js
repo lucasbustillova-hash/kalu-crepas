@@ -4,7 +4,8 @@
   const $ = (s) => document.getElementById(s);
   const esc = Kalu.escapar;
   const din = Kalu.dinero;
-  const CLAVE = 'kalu-admin-v4';
+  const CLAVE = 'kalu-admin-v5';
+  const CLAVES_ANTERIORES = ['kalu-admin-v4', 'kalu-admin-v3', 'kalu-admin-v2', 'kalu-admin-v1'];
   const UNIDADES = { g: 'g', ml: 'ml', pz: 'pz' };
 
   let estado;
@@ -30,18 +31,18 @@
     const porNombre = Object.fromEntries(ingredientes.map((i) => [i.nombre, i.id]));
     const r = (pares) => pares.map(([n, cant]) => ({ ing: porNombre[n], cant })).filter((x) => x.ing);
     // Cantidades aproximadas por 1 crepa: ajústalas a como las preparan.
-    const vainilla = [['Harina multiuso', 35], ['Leche', 70], ['Huevo', 0.4], ['Vainilla clara', 1]];
-    const chocolate = [['Harina multiuso', 32], ['Leche', 70], ['Huevo', 0.4], ['Vainilla clara', 1], ['Cacao en polvo', 5]];
-    const empaque = [['Charola + tenedor + servilleta', 1]];
+    const vainilla = [['Harina multiuso', 35], ['Leche', 70], ['Huevo', 0.4], ['Azúcar', 5], ['Margarina Mazola', 5], ['Vainilla clara', 1]];
+    const chocolate = [['Harina multiuso', 32], ['Leche', 65], ['Huevo', 0.4], ['Azúcar', 3], ['Margarina Mazola', 5], ['Chocolate Chocopanda', 15]];
+    const empaque = [['Bandeja', 1], ['Tenedor', 1]];
     const frutaElegida = [['Fresa', 50]];
     const frutaMixta = [['Fresa', 30], ['Banano', 40]];
     const recetas = {
       chelita: [...vainilla, ['Leche condensada', 30], ...frutaElegida, ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
       morenita: [...chocolate, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Leche condensada', 15], ['Mini marshmallows', 10], ...empaque],
-      caramelito: [...vainilla, ['Nutella', 30], ...frutaElegida, ['Leche condensada', 15], ['Caramelo', 15], ...empaque],
+      caramelito: [...vainilla, ['Nutella', 30], ...frutaElegida, ['Leche condensada', 15], ['Dulce de leche (caramelo)', 15], ...empaque],
       ohlala: [...vainilla, ['Nutella', 30], ...frutaElegida, ["Hershey's syrup", 15], ['Oreo', 15], ["M&M's", 15], ...empaque],
       blackwhite: [...chocolate, ['Leche condensada', 30], ['Oreo', 15], ['Leche condensada', 15], ['Oreo', 10], ...empaque],
-      almendrita: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Dulce de leche', 15], ['Leche condensada', 15], ['Almendras fileteadas', 8], ...empaque],
+      almendrita: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Dulce de leche (caramelo)', 15], ['Leche condensada', 15], ['Almendras fileteadas', 8], ...empaque],
       laloca: [...vainilla, ['Nutella', 30], ...frutaMixta, ['Leche condensada', 15], ["Hershey's syrup", 15], ['Oreo', 10], ['Mini marshmallows', 8], ["M&M's", 10], ...empaque],
       tradicional: [...vainilla, ['Nutella', 30], ...frutaMixta, ["Hershey's syrup", 15], ['Mini marshmallows', 10], ...empaque],
     };
@@ -63,21 +64,21 @@
       ['Leche', 1000, 'ml', 1.80, SS + 'Leche UHT Salud Entera 1000 mL'],
       ['Huevo', 30, 'pz', 6.05, SS + 'Huevo Selectos Grande Rojo 30 un'],
       ['Vainilla clara', 200, 'ml', 1.00, SS + 'Esencia De La Familia Vainilla Blanca 200 g'],
-      ['Cacao en polvo', 226, 'g', 7.90, SS + "Cocoa Hershey's en polvo 226 g · confirmar si la usan para la tortilla de chocolate"],
-      ['Mantequilla', 115, 'g', 1.90, SS + 'Mantequilla Sula 115 g · no está en las recetas, agréguenla si la usan'],
-      ['Azúcar', 1000, 'g', 1.05, SS + 'Azúcar Blanca Del Cañal 1000 g · no está en las recetas, agréguenla si la usan'],
+      ['Chocolate Chocopanda', 380, 'g', 3.20, SS + 'Sirope Best Chocopanda 380 g (para la tortilla de chocolate)'],
+      ['Margarina Mazola', 400, 'g', 1.70, SS + 'Margarina Mazola En Barra 400 g'],
+      ['Azúcar', 1000, 'g', 1.05, SS + 'Azúcar Blanca Del Cañal 1000 g'],
       ['Nutella', 650, 'g', 12.45, SS + 'Nutella 650 g (también 350 g a $7.15)'],
       ['Leche condensada', 395, 'g', 2.15, SS + 'La Lechera lata 395 g (oferta, precio normal $2.55)'],
-      ['Dulce de leche', 325, 'g', 3.15, SS + 'Dulce de Leche La Lechera Squeeze 325 g'],
+      ['Dulce de leche (caramelo)', 325, 'g', 3.15, SS + 'Dulce de Leche La Lechera Squeeze 325 g (es el "caramelo" del menú)'],
       ['Oreo', 432, 'g', 3.85, SS + 'Galleta Oreo Original 432 g'],
       ['Almendras fileteadas', 454, 'g', 10.30, SS + 'Almendra Rodaja Cashita 1 lb'],
       ['Mini marshmallows', 100, 'g', 0.70, SS + 'Marshmallow Guandy Mini 100 g (oferta, precio normal $0.85)'],
       ["M&M's", 89, 'g', 2.60, SS + "M&M's Milk Chocolate Sharing Size 89 g (oferta, precio normal $3.15)"],
       ["Hershey's syrup", 680, 'g', 6.50, SS + "Syrup Hershey's Chocolate 680 g"],
-      ['Caramelo', 567, 'g', 4.00, 'ESTIMADO: no apareció en la tienda en línea; pongan el precio real'],
-      ['Fresa', 454, 'g', 3.50, 'ESTIMADO: fresa fresca no aparece en la tienda en línea; pongan el precio por libra'],
+      ['Fresa', 454, 'g', 3.50, 'ESTIMADO: la venden en Súper Selectos pero no en línea; pongan el precio por libra'],
       ['Banano', 454, 'g', 0.38, SS + 'Banano lb/454 g'],
-      ['Charola + tenedor + servilleta', 100, 'pz', 15.00, 'ESTIMADO: pongan lo que pagan por los empaques'],
+      ['Bandeja', 50, 'pz', 4.65, 'Comprada aparte: 50 bandejas por $4.65'],
+      ['Tenedor', 50, 'pz', 1.50, 'Aprox. 50 por $1.50 (en Súper Selectos: Tenedor Grande Selectos 25 un a $0.60)'],
     ].map(([nombre, cantidad, unidad, precio, nota]) => ({ id: Kalu.id(), nombre, cantidad, unidad, precio, nota }));
   }
 
@@ -590,7 +591,20 @@
   /* ---------------- Arranque ---------------- */
 
   async function init() {
-    estado = leer() || await estadoInicial();
+    estado = leer();
+    if (!estado) {
+      estado = await estadoInicial();
+      // Conservar ventas registradas en versiones anteriores del sistema.
+      for (const k of CLAVES_ANTERIORES) {
+        try {
+          const viejo = JSON.parse(localStorage.getItem(k));
+          if (viejo && viejo.ventas && Object.keys(viejo.ventas).length) {
+            estado.ventas = viejo.ventas;
+            break;
+          }
+        } catch { /* ignorar */ }
+      }
+    }
     guardar();
     aplicarNegocio();
     $('v-fecha').value = Kalu.hoy();
